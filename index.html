@@ -548,7 +548,6 @@ let FY='';const fd=document.getElementById('fd'),q=document.getElementById('q');
 document.getElementById('bars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;FY=b.dataset.y;lim=30;list()});
 fd.innerHTML=['전체 학과',...D].map(d=>`<option>${d}</option>`).join('');
 const VC=[null,{n:'과학',c:'#4f8cff'},{n:'과학기반 과학교육',c:'#2bb3c0'},{n:'과학교육',c:'#22b573'},{n:'교육학기반 과학교육',c:'#f5b82e'},{n:'교육학',c:'#ec5fb3'}];
-const NUM=['','①','②','③','④','⑤'];
 let FC=0;
 function venn(){
   const G=grpU(R.filter(r=>r.st==='근거 있음'&&r.c)),R2=G.map(e=>e.r),T=R2.length,k=[0,1,2,3,4,5].map(i=>R2.filter(r=>r.c===i).length),pc=i=>(k[i]/T*100).toFixed(1)+'%';
@@ -556,7 +555,7 @@ function venn(){
   const lens=(P,Q)=>{const dx=Q.cx-P.cx,dy=Q.cy-P.cy,d=Math.hypot(dx,dy),a=(P.r*P.r-Q.r*Q.r+d*d)/(2*d),h=Math.sqrt(P.r*P.r-a*a),mx=P.cx+a*dx/d,my=P.cy+a*dy/d,x1=mx+h*dy/d,y1=my-h*dx/d,x2=mx-h*dy/d,y2=my+h*dx/d;return `M${x1},${y1}A${P.r},${P.r} 0 0 1 ${x2},${y2}A${Q.r},${Q.r} 0 0 1 ${x1},${y1}Z`};
   const dbar=i=>{const es=G.filter(e=>e.r.c===i),n=es.length||1,cnt=D.map(d=>es.filter(e=>{const ds=[...new Set(e.ps.map(p=>name(p)?.dept))];return ds.length===1&&ds[0]===d}).length);cnt.push(es.length-cnt.reduce((a,b)=>a+b,0));const cl=[...D.map(d=>DC[d]),'var(--mute)'],lb=[...D,'학과 간 공동'];return `<span class="db" title="${lb.map((l,j)=>l+' '+cnt[j]+'편').join(' · ')}">${cnt.map((c,j)=>c?`<i style="width:${(c/n*100).toFixed(1)}%;background:${cl[j]}"></i>`:'').join('')}</span>`};
   const op=i=>FC&&FC!==i?0.25:1, sel=i=>FC===i?' class="on"':'';
-  const two=(x,y,i,l1,l2)=>`<text class="d" x="${x}" y="${y}" text-anchor="middle" font-size="22" font-weight="800">${NUM[i]}</text><text class="d" x="${x}" y="${y+24}" text-anchor="middle" font-size="16" font-weight="700">${l1}</text><text class="d" x="${x}" y="${y+44}" text-anchor="middle" font-size="16" font-weight="700">${l2}</text><text class="d" x="${x}" y="${y+68}" text-anchor="middle" font-size="17" font-weight="700">${k[i]}편</text>`;
+  const two=(x,y,i,l1,l2)=>`<text class="d" x="${x}" y="${y+12}" text-anchor="middle" font-size="16" font-weight="700">${l1}</text><text class="d" x="${x}" y="${y+32}" text-anchor="middle" font-size="16" font-weight="700">${l2}</text><text class="d" x="${x}" y="${y+56}" text-anchor="middle" font-size="17" font-weight="700">${k[i]}편</text>`;
   document.getElementById('vsvg').innerHTML=`
   <g class="rg" data-c="1" opacity="${op(1)}"><circle cx="${A.cx}" cy="${A.cy}" r="${A.r}" fill="#4f8cff" fill-opacity=".16" stroke="#4f8cff" stroke-width="2"${sel(1)}/></g>
   <g class="rg" data-c="3" opacity="${op(3)}"><circle cx="${B.cx}" cy="${B.cy}" r="${B.r}" fill="#22b573" fill-opacity=".16" stroke="#22b573" stroke-width="2"${sel(3)}/></g>
@@ -564,19 +563,19 @@ function venn(){
   <g class="rg" data-c="2" opacity="${op(2)}"><path d="${lens(A,B)}" fill="#2bb3c0" fill-opacity=".55"${sel(2)}/></g>
   <g class="rg" data-c="4" opacity="${op(4)}"><path d="${lens(B,C)}" fill="#f5b82e" fill-opacity=".6"${sel(4)}/></g>
   <g pointer-events="none">
-  <text x="190" y="252" text-anchor="middle" font-size="34" font-weight="800">① 과학</text><text x="190" y="290" text-anchor="middle" font-size="24">${k[1]}편 (${pc(1)})</text>
+  <text x="190" y="252" text-anchor="middle" font-size="34" font-weight="800">과학</text><text x="190" y="290" text-anchor="middle" font-size="24">${k[1]}편 (${pc(1)})</text>
   ${two(455,222,2,'과학기반','과학교육')}
-  <text x="582" y="252" text-anchor="middle" font-size="26" font-weight="800">③ 과학교육</text><text x="582" y="284" text-anchor="middle" font-size="20">${k[3]}편 (${pc(3)})</text>
+  <text x="582" y="252" text-anchor="middle" font-size="26" font-weight="800">과학교육</text><text x="582" y="284" text-anchor="middle" font-size="20">${k[3]}편 (${pc(3)})</text>
   ${two(701,222,4,'교육학기반','과학교육')}
-  <text x="820" y="252" text-anchor="middle" font-size="22" font-weight="800">⑤ 교육학</text><text x="820" y="282" text-anchor="middle" font-size="20">${k[5]}편</text>
+  <text x="820" y="252" text-anchor="middle" font-size="22" font-weight="800">교육학</text><text x="820" y="282" text-anchor="middle" font-size="20">${k[5]}편</text>
   </g>`;
-  document.getElementById('vleg').innerHTML=[1,2,3,4,5].map(i=>`<li><button type="button" data-c="${i}" aria-pressed="${FC===i}"><i style="background:${VC[i].c}"></i><span>${NUM[i]} ${VC[i].n}</span><b>${k[i]}편</b>${dbar(i)}</button></li>`).join('')+`<li><button type="button" data-c="0" aria-pressed="${FC===0}"><i style="background:var(--line)"></i><span>전체</span><b>${T}편</b></button></li><li class="vk">${[...D,'학과 간 공동'].map((l,j)=>`<span><i style="background:${j<4?DC[l]:'var(--mute)'}"></i>${l}</span>`).join('')}</li>`;
+  document.getElementById('vleg').innerHTML=[1,2,3,4,5].map(i=>`<li><button type="button" data-c="${i}" aria-pressed="${FC===i}"><i style="background:${VC[i].c}"></i><span>${VC[i].n}</span><b>${k[i]}편</b>${dbar(i)}</button></li>`).join('')+`<li><button type="button" data-c="0" aria-pressed="${FC===0}"><i style="background:var(--line)"></i><span>전체</span><b>${T}편</b></button></li><li class="vk">${[...D,'학과 간 공동'].map((l,j)=>`<span><i style="background:${j<4?DC[l]:'var(--mute)'}"></i>${l}</span>`).join('')}</li>`;
 }
 function vp(){const el=document.getElementById('vpanel');if(!FC){el.innerHTML='';return}
   const us=grpU(R.filter(r=>r.st==='근거 있음'&&r.c===FC)).map(e=>({...e,ds:[...new Set(e.ps.map(i=>name(i)?.dept).filter(Boolean))]})).sort((a,b)=>b.r.y-a.r.y),x=us.filter(e=>e.ds.length>1);
   const li=e=>`<li><span>${e.r.y??''}</span><div><a href="${esc(e.r.u)}">${esc(e.r.t)}</a><small>${esc(e.r.v)} · ${e.ps.map(i=>`<a href="#p-${esc(i)}">${esc(name(i)?.ko)}</a>`).join(', ')}${e.ds.length>1?' · '+esc(e.ds.join(' × ')):''}</small></div></li>`;
   const grp=(t,g)=>g.length?`<details open><summary>${t}<small>${g.length}편</small></summary><ul>${g.map(li).join('')}</ul></details>`:'';
-  el.innerHTML=`<div class="vh"><h3>${NUM[FC]} ${esc(VC[FC].n)} 논문 ${us.length}편</h3><button type="button" id="vclose">닫기</button></div>`+D.map(d=>grp(d,us.filter(e=>e.ds.length===1&&e.ds[0]===d))).join('')+grp('학과 간 공동 연구',x);}
+  el.innerHTML=`<div class="vh"><h3>${esc(VC[FC].n)} 논문 ${us.length}편</h3><button type="button" id="vclose">닫기</button></div>`+D.map(d=>grp(d,us.filter(e=>e.ds.length===1&&e.ds[0]===d))).join('')+grp('학과 간 공동 연구',x);}
 function setFC(c){FC=FC===c?0:c;lim=30;venn();list();}
 document.addEventListener('click',e=>{if(e.target.closest('#vclose')){setFC(FC);return}const g=e.target.closest('#vsvg g.rg,#vleg button,.fchip[data-c]');if(g){setFC(+g.dataset.c);return}const fy2=e.target.closest('.fchip[data-y]');if(fy2){FY='';lim=30;list()}});
 function pfilt(y){const t=q.value.trim().toLowerCase(),d=fd.value;
@@ -584,7 +583,7 @@ function pfilt(y){const t=q.value.trim().toLowerCase(),d=fd.value;
 function list(){bars();
   const rs=pfilt(FY);
   document.getElementById('ocount').innerHTML=`<b>${rs.length}</b>편`;
-  document.getElementById('fchips').innerHTML=(FC?`<button type="button" class="fchip" data-c="${FC}"><i style="background:${VC[FC].c}"></i>${NUM[FC]} ${esc(VC[FC].n)} ✕</button>`:'')+(FY?` <button type="button" class="fchip" data-y="">${FY}년 ✕</button>`:'');
+  document.getElementById('fchips').innerHTML=(FC?`<button type="button" class="fchip" data-c="${FC}"><i style="background:${VC[FC].c}"></i>${esc(VC[FC].n)} ✕</button>`:'')+(FY?` <button type="button" class="fchip" data-y="">${FY}년 ✕</button>`:'');
   document.getElementById('olist').innerHTML=rs.slice(0,lim).map(({r,ps})=>`<tr><td class="y">${r.y??''}</td><td><a href="${esc(r.u)}">${esc(r.t)}</a><small>${esc(r.v)}${r.c?` · <span style="color:${VC[r.c].c}">●</span> ${esc(VC[r.c].n)}`:''}</small></td><td>${ps.map(i=>`<a href="#p-${esc(i)}">${esc(name(i)?.ko)}</a>`).join(', ')}</td></tr>`).join('');
   document.getElementById('more').hidden=rs.length<=lim;
 }
@@ -684,7 +683,7 @@ function pstat(p){
   <div class="yb">${by.map(([a,b])=>`<div>${a+b?`<em>${a+b}</em>`:''}<i style="height:${(b/mx*110).toFixed(0)}px;background:${OC}"></i><i style="height:${(a/mx*110).toFixed(0)}px;background:${KC}"></i></div>`).join('')}</div>
   <div class="yl">${ys.map(y=>`<span>${y}</span>`).join('')}</div>
   <div class="lg"><span><i style="background:${KC}"></i>KCI 등재지</span><span><i style="background:${OC}"></i>그 밖의 학술지</span></div></div>
-  <div>${at?`<h4>연구 영역</h4><div class="ar">${ac.map((c,i)=>c?`<i title="${NUM[i+1]} ${VC[i+1].n} ${c}편" style="width:${(c/at*100).toFixed(1)}%;background:${VC[i+1].c}"></i>`:'').join('')}</div><div class="lg">${ac.map((c,i)=>c?`<span><i style="background:${VC[i+1].c}"></i>${VC[i+1].n} ${c}</span>`:'').join('')}</div>`:''}
+  <div>${at?`<h4>연구 영역</h4><div class="ar">${ac.map((c,i)=>c?`<i title="${VC[i+1].n} ${c}편" style="width:${(c/at*100).toFixed(1)}%;background:${VC[i+1].c}"></i>`:'').join('')}</div><div class="lg">${ac.map((c,i)=>c?`<span><i style="background:${VC[i+1].c}"></i>${VC[i+1].n} ${c}</span>`:'').join('')}</div>`:''}
   <h4 style="margin-top:20px">주 게재지</h4><ul>${vs.map(([v,c])=>`<li><span>${esc(v||'')}</span><b>${c}편</b></li>`).join('')}</ul></div></div>
   ${top.length?`<h4 style="margin-top:22px">피인용이 많은 논문</h4><ul>${top.map(({r})=>`<li><span>${r.y} · <a href="${esc(r.u)}">${esc(r.t)}</a></span><b>${cite(r).replace(/<small[^>]*>/,' <small style="font-weight:400;color:var(--mute)">')}</b></li>`).join('')}</ul>`:''}
   <p class="nt">2022–2026년 논문 기준입니다. 피인용은 색인마다 기준이 달라 KCI와 OpenAlex 값을 합치지 않고 따로 보여 줍니다. 교수님 사이의 비교용 수치가 아닙니다.</p></div>`}
