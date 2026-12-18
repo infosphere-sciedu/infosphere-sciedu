@@ -533,7 +533,7 @@ function orb(){
    '생물':col=>`<path ${st(col)} d="M-6,-12C6,-8 6,-4 0,0S-6,8 6,12M6,-12C-6,-8 -6,-4 0,0S6,8 -6,12"/><path ${st(col)} stroke-width="1.5" d="M-2.5,-9H2.5M-2.5,9H2.5"/>`,
    '지구과학':col=>`<path ${st(col)} d="M-12,10L-4,-3L1,4L5,-1L12,10Z"/><circle ${st(col)} cx="6" cy="-8" r="3.2"/>`};
   [['화학',225,'#ff8a5c'],['물리',315,'#ffd84a'],['생물',45,'#6fe0a0'],['지구과학',135,'#8fbcff']].forEach(([n,deg,col])=>{const a=deg*Math.PI/180,r=225,x=c+r*Math.cos(a),y=c+r*Math.sin(a);
-    h+=`<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><text y="6" text-anchor="middle" fill="${col}" font-size="22" font-weight="800" letter-spacing="1">${n}</text><rect x="-16" y="16" width="32" height="3" fill="${col}"/></g>`});
+    h+=`<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><text y="6" text-anchor="middle" fill="${col}" font-size="20" font-weight="800" letter-spacing="0.5">${n}교육</text><rect x="-16" y="16" width="32" height="3" fill="${col}"/></g>`});
   h+=`<rect x="${c-88}" y="${c-24}" width="176" height="56" fill="#0b3b8c"/><text x="${c}" y="${c+2}" text-anchor="middle" fill="#fff" font-size="21" font-weight="800" letter-spacing="3">INFOSPHERE</text><text x="${c}" y="${c+24}" text-anchor="middle" fill="#cfdcff" font-size="13">과학교육연구단</text>`;
   s.innerHTML=h;
 }
