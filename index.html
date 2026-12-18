@@ -294,9 +294,9 @@ tr.q td{background:var(--warn)}
 .btn.p{background:var(--blue);border-color:var(--blue);color:#fff}
 .plist{margin-top:36px;border-top:2px solid var(--ink);padding-top:22px}
 .ychips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.ychips button{border:1px solid var(--line);background:var(--bg);cursor:pointer;padding:10px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;color:var(--ink)}
-.ychips button .bw{height:56px;width:100%;display:flex;align-items:flex-end;justify-content:center}.ychips button i{display:block;width:60%;background:var(--sky);opacity:.55}
-.ychips button b{font-size:18px}.ychips button[aria-pressed=true]{border:2px solid var(--blue);background:var(--card)}.ychips button[aria-pressed=true] i{background:var(--blue);opacity:1}
+.ychips button{border:1px solid var(--line);background:var(--bg);cursor:pointer;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;color:var(--ink)}
+.ychips .yl{font-size:14px;color:var(--mute)}.ychips button b small{font-size:13px;font-weight:400;margin-left:2px}.ychips button[aria-pressed=true] .yl{color:var(--blue);font-weight:700}
+.ychips button b{font-size:18px}.ychips button[aria-pressed=true]{border:2px solid var(--blue);background:var(--card)}
 .fbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:sticky;top:76px;background:var(--bg);z-index:5}
 .fbar input,.fbar select{min-height:44px;border:1px solid var(--line);padding:8px 12px;background:var(--bg);font-size:16px}.fbar input{flex:1 1 260px}.fbar .sp{flex:1}
 #ocount{color:var(--mute);font-size:14px}#ocount b{color:var(--ink);font-size:16px}
@@ -312,7 +312,7 @@ tr.q td{background:var(--warn)}
 <div id="vpanel"></div>
 <div class="plist">
 <h3 style="font-size:18px;margin:0 0 6px">논문 목록</h3>
-<p style="margin:0 0 14px;color:var(--mute);font-size:14px">연도 막대나 위 벤 다이어그램의 영역을 누르면 목록이 걸러집니다. 2026년은 12월 15일까지입니다.</p>
+<p style="margin:0 0 14px;color:var(--mute);font-size:14px">연도나 위 벤다이어그램의 영역을 누르면 목록이 걸러집니다. 2026년은 12월 15일까지입니다.</p>
 <div class="ychips" id="bars" role="group" aria-label="연도별 논문 수"></div>
 <div class="fbar"><input id="q" type="search" placeholder="제목, 저자, 학술지 검색" aria-label="논문 검색"><select id="fd" aria-label="학과"></select><span id="fchips"></span><span class="sp"></span><span id="ocount"></span></div>
 <div class="scroll"><table class="stack ptab"><thead><tr><th style="width:4.5em">연도</th><th>논문</th><th style="width:9em">교수</th></tr></thead><tbody id="olist"></tbody></table></div>
@@ -542,7 +542,7 @@ function orb(){
 function grpU(rs){const m=new Map();rs.forEach(r=>{const key=String(r.u||r.t).toLowerCase();let e=m.get(key);if(!e){e={r,ps:[]};m.set(key,e)}if(!e.ps.includes(r.p))e.ps.push(r.p)});return [...m.values()]}
 function bars(){
   const ys=[2022,2023,2024,2025,2026],all=typeof pfilt==='function'?pfilt(''):grpU(R.filter(r=>r.st==='근거 있음')),n=ys.map(y=>all.filter(e=>e.r.y===y).length),m=Math.max(1,...n);
-  document.getElementById('bars').innerHTML=`<button type="button" data-y="" aria-pressed="${!FY}"><span class="bw" style="align-items:center;font-size:13px;color:var(--mute)">2022–2026</span><b>${all.length}</b>전체</button>`+ys.map((y,i)=>`<button type="button" data-y="${y}" aria-pressed="${FY===String(y)}"><span class="bw"><i style="height:${(n[i]/m*100).toFixed(0)}%"></i></span><b>${n[i]}</b>${y}</button>`).join('');
+  document.getElementById('bars').innerHTML=`<button type="button" data-y="" aria-pressed="${!FY}"><span class="yl">전체</span><b>${all.length}<small>편</small></b></button>`+ys.map((y,i)=>`<button type="button" data-y="${y}" aria-pressed="${FY===String(y)}"><span class="yl">${y}</span><b>${n[i]}<small>편</small></b></button>`).join('');
 }
 let FY='';const fd=document.getElementById('fd'),q=document.getElementById('q');
 document.getElementById('bars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;FY=b.dataset.y;lim=30;list()});
