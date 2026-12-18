@@ -555,7 +555,7 @@ function venn(){
   const lens=(P,Q)=>{const dx=Q.cx-P.cx,dy=Q.cy-P.cy,d=Math.hypot(dx,dy),a=(P.r*P.r-Q.r*Q.r+d*d)/(2*d),h=Math.sqrt(P.r*P.r-a*a),mx=P.cx+a*dx/d,my=P.cy+a*dy/d,x1=mx+h*dy/d,y1=my-h*dx/d,x2=mx-h*dy/d,y2=my+h*dx/d;return `M${x1},${y1}A${P.r},${P.r} 0 0 1 ${x2},${y2}A${Q.r},${Q.r} 0 0 1 ${x1},${y1}Z`};
   const dbar=i=>{const es=G.filter(e=>e.r.c===i),n=es.length||1,cnt=D.map(d=>es.filter(e=>{const ds=[...new Set(e.ps.map(p=>name(p)?.dept))];return ds.length===1&&ds[0]===d}).length);cnt.push(es.length-cnt.reduce((a,b)=>a+b,0));const cl=[...D.map(d=>DC[d]),'var(--mute)'],lb=[...D,'학과 간 공동'];return `<span class="db" title="${lb.map((l,j)=>l+' '+cnt[j]+'편').join(' · ')}">${cnt.map((c,j)=>c?`<i style="width:${(c/n*100).toFixed(1)}%;background:${cl[j]}"></i>`:'').join('')}</span>`};
   const op=i=>FC&&FC!==i?0.25:1, sel=i=>FC===i?' class="on"':'';
-  const two=(x,y,i,l1,l2)=>`<text class="d" x="${x}" y="${y+12}" text-anchor="middle" font-size="16" font-weight="700">${l1}</text><text class="d" x="${x}" y="${y+32}" text-anchor="middle" font-size="16" font-weight="700">${l2}</text><text class="d" x="${x}" y="${y+56}" text-anchor="middle" font-size="17" font-weight="700">${k[i]}편</text>`;
+  const two=(x,y,i,l1,l2)=>`<text class="d" x="${x}" y="${y+12}" text-anchor="middle" font-size="16" font-weight="700">${l1}</text><text class="d" x="${x}" y="${y+32}" text-anchor="middle" font-size="16" font-weight="700">${l2}</text><text class="d" x="${x}" y="${y+56}" text-anchor="middle" font-size="16">${k[i]}편</text><text class="d" x="${x}" y="${y+76}" text-anchor="middle" font-size="15">(${pc(i)})</text>`;
   document.getElementById('vsvg').innerHTML=`
   <g class="rg" data-c="1" opacity="${op(1)}"><circle cx="${A.cx}" cy="${A.cy}" r="${A.r}" fill="#4f8cff" fill-opacity=".16" stroke="#4f8cff" stroke-width="2"${sel(1)}/></g>
   <g class="rg" data-c="3" opacity="${op(3)}"><circle cx="${B.cx}" cy="${B.cy}" r="${B.r}" fill="#22b573" fill-opacity=".16" stroke="#22b573" stroke-width="2"${sel(3)}/></g>
@@ -563,11 +563,11 @@ function venn(){
   <g class="rg" data-c="2" opacity="${op(2)}"><path d="${lens(A,B)}" fill="#2bb3c0" fill-opacity=".55"${sel(2)}/></g>
   <g class="rg" data-c="4" opacity="${op(4)}"><path d="${lens(B,C)}" fill="#f5b82e" fill-opacity=".6"${sel(4)}/></g>
   <g pointer-events="none">
-  <text x="190" y="252" text-anchor="middle" font-size="34" font-weight="800">과학</text><text x="190" y="290" text-anchor="middle" font-size="24">${k[1]}편 (${pc(1)})</text>
+  <text x="190" y="252" text-anchor="middle" font-size="34" font-weight="800">과학</text><text x="190" y="290" text-anchor="middle" font-size="24">${k[1]}편</text><text x="190" y="320" text-anchor="middle" font-size="20">(${pc(1)})</text>
   ${two(455,222,2,'과학기반','과학교육')}
-  <text x="582" y="252" text-anchor="middle" font-size="26" font-weight="800">과학교육</text><text x="582" y="284" text-anchor="middle" font-size="20">${k[3]}편 (${pc(3)})</text>
+  <text x="582" y="252" text-anchor="middle" font-size="26" font-weight="800">과학교육</text><text x="582" y="284" text-anchor="middle" font-size="20">${k[3]}편</text><text x="582" y="308" text-anchor="middle" font-size="17">(${pc(3)})</text>
   ${two(701,222,4,'교육학기반','과학교육')}
-  <text x="820" y="252" text-anchor="middle" font-size="22" font-weight="800">교육학</text><text x="820" y="282" text-anchor="middle" font-size="20">${k[5]}편</text>
+  <text x="820" y="252" text-anchor="middle" font-size="22" font-weight="800">교육학</text><text x="820" y="282" text-anchor="middle" font-size="20">${k[5]}편</text><text x="820" y="306" text-anchor="middle" font-size="17">(${pc(5)})</text>
   </g>`;
   document.getElementById('vleg').innerHTML=[1,2,3,4,5].map(i=>`<li><button type="button" data-c="${i}" aria-pressed="${FC===i}"><i style="background:${VC[i].c}"></i><span>${VC[i].n}</span><b>${k[i]}편</b>${dbar(i)}</button></li>`).join('')+`<li><button type="button" data-c="0" aria-pressed="${FC===0}"><i style="background:var(--line)"></i><span>전체</span><b>${T}편</b></button></li><li class="vk">${[...D,'학과 간 공동'].map((l,j)=>`<span><i style="background:${j<4?DC[l]:'var(--mute)'}"></i>${l}</span>`).join('')}</li>`;
 }
