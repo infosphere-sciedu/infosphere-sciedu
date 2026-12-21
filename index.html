@@ -803,12 +803,15 @@ function gtl(){
   const cs=GR.talks.filter(c=>(gy==='전체'||c.year===gy)&&(gs==='전체'||c.scope===gs)).map(c=>({c,ts:c.talks.filter(t=>!q||(t.t+' '+(t.a||'')+' '+(t.p||'')+' '+c.conf).toLowerCase().includes(q))})).filter(x=>x.ts.length);
   document.getElementById('gtl').innerHTML=cs.length?cs.map(({c,ts},i)=>`<details class="gc"${i<3||q?' open':''}><summary><span class="sc" style="background:${c.scope==='국제'?'#1d4fb8':'#c06a17'}">${c.scope}</span><span class="cn">${esc(c.conf)}</span><span class="cm">${esc(c.dates||ts[0].d||c.year)}${c.place?' · '+esc(c.place):''}</span>${c.program?`<a class="lk" href="${esc(c.program)}">프로그램북 ↗</a>`:c.abstracts?`<a class="lk" href="${esc(c.abstracts)}">초록집 ↗</a>`:c.site?`<a class="lk" href="${esc(c.site)}">학회 ↗</a>`:''}<span class="cnt">${ts.length}건 ▾</span></summary><ul class="gl">${ts.map(t=>`<li><div class="tt">${t.f?`<span class="tag">${esc(t.f)}</span>`:''}${esc(t.t)}</div><div class="au">${gau(t.a,t.s||[t.p])}</div>${gabx(t.ab,t.u)}</li>`).join('')}</ul></details>`).join(''):'<div class="empty">조건에 맞는 발표가 없습니다.</div>';
 }
+let gix='전체';
 function gpl(){
-  const Y={};GR.papers.forEach(q=>{const y=q.y||'게재 예정';(Y[y]=Y[y]||[]).push(q)});
-  document.getElementById('gpl').innerHTML=Object.keys(Y).sort().reverse().map(y=>`<h3 class="gy">${esc(y)}<small>${Y[y].length}편</small></h3><ul class="gl" style="padding:0;border-bottom:1px solid var(--line)">${Y[y].map(q=>`<li><div class="tt">${q.idx?`<span class="tag">${esc(q.idx.replace(/\(.*\)/,''))}</span>`:''}${esc(q.t)}</div><div class="au">${esc(q.j)} · ${gau(q.a,q.s)}</div>${gabx(q.ab,q.u)}</li>`).join('')}</ul>`).join('');
+  const IX=['전체','SCIE','SSCI','SCOPUS','KCI','기타'],has=(q,k)=>k==='전체'||(q.ix||'').split('·').includes(k),cnt=k=>GR.papers.filter(q=>has(q,k)).length;
+  const Y={};GR.papers.filter(q=>has(q,gix)).forEach(q=>{const y=q.y||'게재 예정';(Y[y]=Y[y]||[]).push(q)});
+  document.getElementById('gpl').innerHTML=`<div class="gf">${IX.filter(k=>cnt(k)).map(k=>`<button type="button" data-gix="${k}" aria-pressed="${k===gix}">${k} ${cnt(k)}</button>`).join('')}</div>`+Object.keys(Y).sort().reverse().map(y=>`<h3 class="gy">${esc(y)}<small>${Y[y].length}편</small></h3><ul class="gl" style="padding:0;border-bottom:1px solid var(--line)">${Y[y].map(q=>`<li><div class="tt">${q.ix?`<span class="tag">${esc(q.ix)}</span>`:''}${esc(q.t)}</div><div class="au">${esc(q.j)} · ${gau(q.a,q.s)}</div>${gabx(q.ab,q.u)}</li>`).join('')}</ul>`).join('');
 }
 document.getElementById('pg-edu-students').addEventListener('click',e=>{
   const b=e.target.closest('[data-gt]');if(b){document.querySelectorAll('[data-gt]').forEach(x=>x.setAttribute('aria-pressed',x===b));['t','p','a'].forEach(k=>document.getElementById('gt-'+k).hidden=k!==b.dataset.gt);return}
+  const ix=e.target.closest('[data-gix]');if(ix){gix=ix.dataset.gix;gpl();return}
   const y=e.target.closest('[data-gyv]');if(y){gy=y.dataset.gyv;grad();return}
   const s2=e.target.closest('[data-gsv]');if(s2){gs=s2.dataset.gsv;grad();return}
 });
