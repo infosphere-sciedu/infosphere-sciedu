@@ -314,7 +314,7 @@ tr.q td{background:var(--warn)}
 <h3 style="font-size:18px;margin:0 0 6px">논문 목록</h3>
 <p style="margin:0 0 14px;color:var(--mute);font-size:14px">연도나 위 벤다이어그램의 영역을 누르면 목록이 걸러집니다. 2026년은 12월 15일까지입니다.</p>
 <div class="ychips" id="bars" role="group" aria-label="연도별 논문 수"></div>
-<div class="fbar"><input id="q" type="search" placeholder="제목, 저자, 학술지 검색" aria-label="논문 검색"><select id="fd" aria-label="학과"></select><span id="fchips"></span><span class="sp"></span><span id="ocount"></span></div>
+<div class="fbar"><input id="q" type="search" placeholder="제목, 저자, 학술지 검색" aria-label="논문 검색"><select id="fd" aria-label="학과"></select><select id="fix" aria-label="색인"><option>전체 색인</option><option>SCIE</option><option>SSCI</option><option>SCOPUS</option><option>KCI</option><option>기타</option></select><span id="fchips"></span><span class="sp"></span><span id="ocount"></span></div>
 <div class="scroll"><table class="stack ptab"><thead><tr><th style="width:4.5em">연도</th><th>논문</th><th style="width:9em">교수</th></tr></thead><tbody id="olist"></tbody></table></div>
 <button id="more" class="btn" type="button" style="margin-top:14px">더 보기</button>
 </div>
@@ -596,16 +596,16 @@ function vp(){const el=document.getElementById('vpanel');if(!FC){el.innerHTML=''
   el.innerHTML=`<div class="vh"><h3>${esc(VC[FC].n)} 논문 ${us.length}편</h3><button type="button" id="vclose">닫기</button></div>`+D.map(d=>grp(d,us.filter(e=>e.ds.length===1&&e.ds[0]===d))).join('')+grp('학과 간 공동 연구',x);}
 function setFC(c){FC=FC===c?0:c;lim=30;venn();list();}
 document.addEventListener('click',e=>{if(e.target.closest('#vclose')){setFC(FC);return}const g=e.target.closest('#vsvg g.rg,#vleg button,.fchip[data-c]');if(g){setFC(+g.dataset.c);return}const fy2=e.target.closest('.fchip[data-y]');if(fy2){FY='';lim=30;list()}});
-function pfilt(y){const t=q.value.trim().toLowerCase(),d=fd.value;
-  return grpU(R.filter(r=>r.st==='근거 있음'&&(!FC||r.c===FC)&&(!y||String(r.y)===y)&&(!t||(r.t+' '+r.a+' '+r.v).toLowerCase().includes(t)))).filter(e=>d==='전체 학과'||e.ps.some(i=>name(i)?.dept===d)).sort((a,b)=>b.r.y-a.r.y);}
+function pfilt(y){const t=q.value.trim().toLowerCase(),d=fd.value,xi=document.getElementById('fix').value;
+  return grpU(R.filter(r=>r.st==='근거 있음'&&(xi==='전체 색인'||(r.ix||'').split('·').includes(xi))&&(!FC||r.c===FC)&&(!y||String(r.y)===y)&&(!t||(r.t+' '+r.a+' '+r.v).toLowerCase().includes(t)))).filter(e=>d==='전체 학과'||e.ps.some(i=>name(i)?.dept===d)).sort((a,b)=>b.r.y-a.r.y);}
 function list(){bars();
   const rs=pfilt(FY);
   document.getElementById('ocount').innerHTML=`<b>${rs.length}</b>편`;
   document.getElementById('fchips').innerHTML=(FC?`<button type="button" class="fchip" data-c="${FC}"><i style="background:${VC[FC].c}"></i>${esc(VC[FC].n)} ✕</button>`:'')+(FY?` <button type="button" class="fchip" data-y="">${FY}년 ✕</button>`:'');
-  document.getElementById('olist').innerHTML=rs.slice(0,lim).map(({r,ps})=>`<tr><td class="y">${r.y??''}</td><td><a href="${esc(r.u)}">${esc(r.t)}</a><small>${esc(r.v)}${r.c?` · <span style="color:${VC[r.c].c}">●</span> ${esc(VC[r.c].n)}`:''}</small></td><td>${ps.map(i=>`<a href="#p-${esc(i)}">${esc(name(i)?.ko)}</a>`).join(', ')}</td></tr>`).join('');
+  document.getElementById('olist').innerHTML=rs.slice(0,lim).map(({r,ps})=>`<tr><td class="y">${r.y??''}</td><td>${r.ix?`<span class="tag" style="margin-right:6px">${esc(r.ix)}</span>`:''}<a href="${esc(r.u)}">${esc(r.t)}</a><small>${esc(r.v)}${r.c?` · <span style="color:${VC[r.c].c}">●</span> ${esc(VC[r.c].n)}`:''}</small></td><td>${ps.map(i=>`<a href="#p-${esc(i)}">${esc(name(i)?.ko)}</a>`).join(', ')}</td></tr>`).join('');
   document.getElementById('more').hidden=rs.length<=lim;
 }
-[q,fd].forEach(e=>e.addEventListener('input',()=>{lim=30;list()}));
+[q,fd,document.getElementById('fix')].forEach(e=>e.addEventListener('input',()=>{lim=30;list()}));
 document.getElementById('more').addEventListener('click',()=>{lim+=50;list()});
 
 /* ───────── 프로젝트·영상·수상 ───────── */
