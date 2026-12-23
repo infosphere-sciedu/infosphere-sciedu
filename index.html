@@ -364,6 +364,17 @@ tr.q td{background:var(--warn)}
 <p class="lede">참여교수의 과학 강연·교육 영상입니다. 썸네일을 누르면 유튜브에서 영상이 열립니다.</p>
 <div class="vg" id="vgrid"></div>
 </section>
+<!-- 소식 > 언론보도 -->
+<section class="pg" id="pg-board-press">
+<style>
+.prl{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}.prl li{display:grid;grid-template-columns:7em 1fr;gap:18px;padding:20px 4px;border-bottom:1px solid var(--line)}
+.prl .pd{font-weight:700;color:var(--blue)}.prl .po{font-size:13px;color:var(--mute)}.prl h3{font-size:17px;margin:4px 0 8px;line-height:1.45}.prl h3 a{color:inherit;text-decoration:none}.prl h3 a:hover{text-decoration:underline}
+.prl p{margin:0 0 6px;font-size:15px;line-height:1.65}.prl small{color:var(--mute);font-size:14px}
+@media(max-width:600px){.prl li{grid-template-columns:1fr;gap:4px}}
+</style>
+<p class="lede">참여교수와 대학원생의 연구 성과를 다룬 언론 보도입니다. 제목을 누르면 기사 원문이 열립니다.</p>
+<ul class="prl"><li><div class="pd">2026.10.19</div><div><span class="po">동아사이언스 외 2건</span><h3><a href="https://www.dongascience.com/news/80424" target="_blank" rel="noopener">서쪽 붉고 동쪽 푸르고…아기별 주변 비대칭 원인 규명 ↗</a></h3><p><a href="#p-kwon-woojin">권우진 교수</a>(지구과학교육) 연구팀이 JWST·JCMT·Herschel·Planck 관측 자료를 함께 분석해, 아기별 L1527 주변의 비대칭 모습이 양쪽에서 서로 다르게 들어오는 물질 때문임을 밝혔습니다.</p><small>논문: <i>The Astrophysical Journal</i> · <a href="https://www.snu.ac.kr/research/highlights?bbsidx=177632&md=v" target="_blank" rel="noopener">서울대 보도자료 ↗</a></small></div></li><li><div class="pd">2026.02.12</div><div><span class="po">이코노미사이언스</span><h3><a href="https://www.e-science.co.kr/news/articleView.html?idxno=125977" target="_blank" rel="noopener">서울대, 수분 차단·덴드라이트 억제 동시 구현한 보호막 설계 ↗</a></h3><p><a href="#p-shim-jimin">심지민 교수</a>(화학교육) 연구팀이 습한 공기에서도 안정한 리튬 금속 음극 보호막을 개발했습니다. 수분을 막고 리튬 이온을 고르게 이끌어 덴드라이트 성장을 억제합니다.</p><small>논문: <i>Advanced Energy Materials</i></small></div></li><li><div class="pd">2026.01.05</div><div><span class="po">동아사이언스 외 1건</span><h3><a href="https://v.daum.net/v/20260105114804689" target="_blank" rel="noopener">어린 별들이 스치며 만든 '우주 다리'…중력 상호작용 증거 ↗</a></h3><p><a href="#p-kwon-woojin">권우진 교수</a>(지구과학교육) 연구팀이 ALMA 관측으로 두 원시별 사이를 잇는 가스 다리 구조를 처음 발견하고, 수치모의실험으로 두 별이 가까이 스쳐 지나가며 생긴 것임을 밝혔습니다.</p><small>논문: <i>The Astrophysical Journal Letters</i> · <a href="https://snurnd.snu.ac.kr/node/2299" target="_blank" rel="noopener">서울대 보도자료 ↗</a></small></div></li></ul>
+</section>
 <!-- 교육 > BK 포럼 -->
 <section class="pg" id="pg-edu-forum">
 <style>
@@ -489,7 +500,7 @@ const MENU=[
  {id:'edu',t:'교육',en:'Education',sub:[['etc','교육 활동'],['programs','교육 프로그램','projects'],['forum','BK 포럼·세미나'],['students','대학원생 연구성과'],['trips','학회 참가기','research-trips'],['videos','강의 영상']]},
  {id:'research',t:'연구',en:'Research',sub:[['papers','논문'],['books','저서'],['patents','특허'],['talks','학회 발표'],['rnd','연구과제','projects'],['awards','참여교수 수상']]},
  {id:'impact',t:'사회기여·국제화',en:'Impact & Global',sub:[['outreach','사회공헌·아웃리치','projects'],['global','국제협력','projects']]},
- {id:'board',t:'소식',en:'News',sub:[['notice','공지사항'],['links','자료실']]}
+ {id:'board',t:'소식',en:'News',sub:[['notice','공지사항'],['press','언론보도'],['links','자료실']]}
 ];
 /* 예전 주소 → 새 주소 */
 const ALIAS={'projects/rnd':'research/rnd','projects/programs':'edu/programs','projects/outreach':'impact/outreach','projects/global':'impact/global','projects':'research/rnd','research/trips':'edu/trips'};
