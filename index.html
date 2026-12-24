@@ -79,7 +79,7 @@ body{word-break:keep-all;overflow-wrap:anywhere}
 .ph h2{font-size:clamp(26px,3.2vw,34px)}
 .crumb{font-size:14px;color:var(--mute);margin-top:8px}.crumb a{text-decoration:none}.crumb b{color:var(--ink)}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.lnb{position:static}.lnb h3{display:none}
- .lnb ul{display:flex;overflow-x:auto;border:0;border-bottom:1px solid var(--line);border-radius:0}.lnb a{border:0;white-space:nowrap;padding:12px 14px}.lnb a[aria-current=true]{background:none;box-shadow:inset 0 -3px 0 var(--blue)}.lnb a[aria-current=true]::after{content:none}}
+ .lnb ul{display:flex;overflow-x:auto;border:0;border-bottom:1px solid var(--line);border-radius:0}.lnb li{flex:none}.lnb a{border:0;white-space:nowrap;padding:12px 14px}.lnb a[aria-current=true]{background:none;box-shadow:inset 0 -3px 0 var(--blue)}.lnb a[aria-current=true]::after{content:none}}
 .pg[hidden]{display:none}
 .lede{color:var(--mute);max-width:46em;margin:0 0 18px}
 .ph2{font-size:20px;margin:34px 0 12px}
@@ -429,6 +429,19 @@ tr.q td{background:var(--warn)}
 
 </section>
 
+<section class="pg" id="pg-edu-study">
+<style>
+.sts{margin:0 0 34px}.sts h3{font-size:20px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin:0 0 14px}.sts h3 small{font-size:14px;color:var(--mute);font-weight:400;margin-left:8px}
+.stc{border:1px solid var(--line);background:var(--bg);padding:18px 20px;margin:0 0 12px}.stc h4{font-size:18px;margin:0;line-height:1.4}.stc h4 small{font-size:14px;color:var(--mute);font-weight:400;margin-left:8px}
+.stc>p{margin:8px 0 10px;line-height:1.7}.stm{font-size:14px;color:var(--mute);line-height:1.8}.stm span{display:inline-block;margin-right:16px}.stm b{color:var(--ink);font-weight:600;margin-right:5px}
+.stc details{margin-top:12px;border-top:1px solid var(--line)}.stc summary{cursor:pointer;color:var(--sky);font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}.stc summary::before{content:"＋";margin-right:6px}.stc details[open] summary::before{content:"－"}
+.stc h5{font-size:15px;margin:10px 0 6px}.stc ul{margin:0 0 12px;padding-left:1.2em;line-height:1.7;font-size:15px}.stc .so{list-style:none;padding:0}.stc .so li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;align-items:start;padding:6px 0;border-top:1px solid var(--line)}.stc .so li:first-child{border-top:0}.stc .so i{font-style:normal;font-size:12px;border:1px solid var(--line);color:var(--mute);text-align:center;margin-top:3px;line-height:1.6}.stc .so a{color:var(--sky)}
+</style>
+<p class="lede">두 개 이상의 연구실에 속한 대학원생이 스스로 팀을 꾸려 함께 연구하는 모임입니다. 연구단은 2024년부터 학기마다 팀을 선정해 활동을 지원합니다.</p>
+<div class="gf" id="stf" role="group" aria-label="학기 선택"></div>
+<div id="stl"></div>
+</section>
+
 <section class="pg" id="pg-edu-students">
 <style>
 .gtab{display:flex;gap:0;border-bottom:2px solid var(--ink);margin-bottom:22px}.gtab button{min-height:46px;padding:0 22px;border:1px solid var(--line);border-bottom:0;background:var(--bg);font-size:16px;cursor:pointer;margin-right:-1px}.gtab button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -497,7 +510,7 @@ tr.q td{background:var(--warn)}
 /* ───────── 메뉴 ───────── */
 const MENU=[
  {id:'about',t:'연구단',en:'About',sub:[['vision','비전 및 목표'],['org','조직도'],['faculty','참여교수'],['contact','오시는 길']]},
- {id:'edu',t:'교육',en:'Education',sub:[['etc','교육 활동'],['programs','교육 프로그램','projects'],['forum','BK 포럼·세미나'],['students','대학원생 연구성과'],['trips','학회 참가기','research-trips'],['videos','강의 영상']]},
+ {id:'edu',t:'교육',en:'Education',sub:[['etc','교육 활동'],['programs','교육 프로그램','projects'],['forum','BK 포럼·세미나'],['students','대학원생 연구성과'],['study','대학원생 연구스터디'],['trips','학회 참가기','research-trips'],['videos','강의 영상']]},
  {id:'research',t:'연구',en:'Research',sub:[['papers','논문'],['books','저서'],['patents','특허'],['talks','학회 발표'],['rnd','연구과제','projects'],['awards','참여교수 수상']]},
  {id:'impact',t:'사회기여·국제화',en:'Impact & Global',sub:[['outreach','사회공헌·아웃리치','projects'],['global','국제협력','projects']]},
  {id:'board',t:'소식',en:'News',sub:[['notice','공지사항'],['press','언론보도'],['links','자료실']]}
@@ -672,7 +685,7 @@ function ltour(){const el=document.getElementById('ltour');if(!LT||!LT.slides||!
   el.innerHTML=`<div class="lt"><button type="button" class="cv" data-lt="0" aria-label="${esc(LT.t)} 카드뉴스 보기"><img loading="lazy" src="${LT.slides[0]}" alt="${esc(LT.t)} 표지"><span class="cnt">1 / ${n}장</span></button><div><h2>랩투어</h2><p><b>${esc(LT.t)}</b><br>${esc(LT.period)}</p><p>${esc(LT.about)}</p><p style="font-size:14px">${esc(LT.s)}</p><button type="button" class="btn" data-lt="0">카드뉴스 ${n}장 넘겨 보기 →</button><div class="strip">${LT.slides.slice(1).map((u,i)=>`<button type="button" data-lt="${i+1}" aria-label="${i+2}번째 장"><img loading="lazy" src="${u}" alt=""></button>`).join('')}</div></div></div>`}
 function ltShow(i){const n=LT.slides.length;LTi=(i+n)%n;const im=document.getElementById('lbi');im.src=LT.slides[LTi];im.alt=`${LT.t} ${LTi+1}번째 장`;document.getElementById('lbc').textContent=`${LT.t} · ${LTi+1} / ${n}`;document.getElementById('lbp').hidden=document.getElementById('lbnx').hidden=false;lb.hidden=false}
 function forum(){ltour();(document.getElementById('hlg')||{}).innerHTML=HL.map((h,i)=>`<button type="button" data-hl="${i}"><div class="th"><img loading="lazy" src="${h.img}" alt="${esc(h.t)} 카드뉴스"></div><div class="tx"><small>${esc(h.j)}</small><h4>${esc(h.t)}</h4><small>${esc(h.p.map(i=>name(i)?.ko+' 교수 연구팀').join(', '))}</small></div></button>`).join('');
-  document.getElementById('eact').innerHTML=EA.length?`<h3 class="fy" style="margin-top:36px">교육 활동<small>${EA.length}건 · 학술대회 공동주관, 초청 세미나, 교과목, 대학원생 지원</small></h3><div class="scroll"><table class="stack"><thead><tr><th style="width:7em">시기</th><th>활동</th><th style="width:8em">구분</th></tr></thead><tbody>${EA.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(x=>`<tr><td class="y">${esc(x.y||x.d.slice(0,7).replace('-','.'))}</td><td>${esc(x.t)}<br><span style="color:var(--mute);font-size:14px">${esc(x.s)}</span></td><td>${esc(x.k)}</td></tr>`).join('')}</tbody></table></div>`:'';document.getElementById('fgrid').innerHTML=pgrid(FO,'f','회');document.getElementById('egrid').innerHTML=pgrid(EO,'e','건');document.getElementById('gcards').innerHTML=GO.length?pgrid(GO,'g','건')+'<p style="margin:18px 0 0"><a class="btn" href="forum/2024-ICSEI-programbook.pdf">2024 국제학술대회 프로그램북 (PDF) ↓</a> <a class="btn" href="forum/2024-ICSEI-abstracts.pdf">2024 국제학술대회 초록집 (PDF) ↓</a></p><h3 class="fy" style="margin-top:36px">국제협력 활동</h3>':''}
+  document.getElementById('eact').innerHTML=EA.length?`<h3 class="fy" style="margin-top:36px">교육 활동<small>${EA.length}건 · 학술대회 공동주관, 초청 세미나, 교과목, 대학원생 지원</small></h3><div class="scroll"><table class="stack"><thead><tr><th style="width:7em">시기</th><th>활동</th><th style="width:8em">구분</th></tr></thead><tbody>${EA.slice().sort((a,b)=>b.d.localeCompare(a.d)).map(x=>`<tr><td class="y">${esc(x.y||x.d.slice(0,7).replace('-','.'))}</td><td>${x.h?`<a href="${esc(x.h)}">${esc(x.t)}</a>`:esc(x.t)}<br><span style="color:var(--mute);font-size:14px">${esc(x.s)}</span></td><td>${esc(x.k)}</td></tr>`).join('')}</tbody></table></div>`:'';document.getElementById('fgrid').innerHTML=pgrid(FO,'f','회');document.getElementById('egrid').innerHTML=pgrid(EO,'e','건');document.getElementById('gcards').innerHTML=GO.length?pgrid(GO,'g','건')+'<p style="margin:18px 0 0"><a class="btn" href="forum/2024-ICSEI-programbook.pdf">2024 국제학술대회 프로그램북 (PDF) ↓</a> <a class="btn" href="forum/2024-ICSEI-abstracts.pdf">2024 국제학술대회 초록집 (PDF) ↓</a></p><h3 class="fy" style="margin-top:36px">국제협력 활동</h3>':''}
 const lb=document.getElementById('lb');
 document.addEventListener('click',e=>{const a=e.target.closest('[data-lt]');if(a){ltShow(+a.dataset.lt);document.getElementById('lbx').focus();return}
   if(e.target.closest('#lbp')){ltShow(LTi-1);return}if(e.target.closest('#lbnx')){ltShow(LTi+1);return}
@@ -795,6 +808,15 @@ function hnotice(){document.getElementById('hnotice').innerHTML=sorted().slice(0
 /* ───────── 라우터 ───────── */
 const home=document.getElementById('home'),sub=document.getElementById('sub');
 
+/* ───────── 대학원생 연구스터디 ───────── */
+let SY=[],sysel='전체';
+function study(){
+  const L=k=>k.length===4?k+'학년도':k.replace('-','학년도 ')+'학기',ks=[...new Set(SY.map(x=>x.sem))];
+  document.getElementById('stf').innerHTML=['전체',...ks].map(k=>`<button type="button" data-sem="${k}" aria-pressed="${k===sysel}">${k==='전체'?k:L(k)}</button>`).join('');
+  document.getElementById('stl').innerHTML=ks.filter(k=>sysel==='전체'||k===sysel).map(k=>{const g=SY.filter(x=>x.sem===k);return `<div class="sts"><h3>${L(k)}<small>${g.length}팀</small></h3>${g.map(x=>`<article class="stc"><h4>${esc(x.n)}${x.sub?`<small>${esc(x.sub)}</small>`:''}</h4><p>${esc(x.t)}</p><div class="stm">${x.m.map(([l,p])=>`<span><b>${esc(l)}</b>${esc(p)}</span>`).join('')}</div><details><summary>${x.out.length?'활동과 결과물':'활동 내용'}</summary><h5>활동</h5><ul>${x.act.map(a=>`<li>${esc(a)}</li>`).join('')}</ul>${x.out.length?`<h5>결과물</h5><ul class="so">${x.out.map(o=>`<li><i>${esc(o.k)}</i><span>${o.u?`<a href="${esc(o.u)}">${esc(o.t)} ↗</a>`:esc(o.t)}</span></li>`).join('')}</ul>`:''}${x.next?`<h5>돌아보며</h5><ul><li>${esc(x.next)}</li></ul>`:''}</details></article>`).join('')}</div>`}).join('');
+}
+document.getElementById('stf').addEventListener('click',e=>{const b=e.target.closest('[data-sem]');if(b){sysel=b.dataset.sem;study()}});
+
 /* ───────── 대학원생 연구성과 ───────── */
 let GR={talks:[],papers:[]},gy='전체',gs='전체',gq='';
 const gau=(a,st)=>(a||'').split(/\s*[\/,;]\s*/).filter(Boolean).map(x=>esc(x.trim())).map(x=>(st||[]).some(s=>x.includes(s))?`<b>${x}</b>`:x).join(' · ');
@@ -840,6 +862,7 @@ function route(){
   home.hidden=true;sub.hidden=false;
   document.getElementById('sben').textContent=G.en;document.getElementById('sbt').textContent=G.t;document.getElementById('lnbt').textContent=G.t;
   document.getElementById('lnb').innerHTML=G.sub.map(([k,t])=>`<li><a href="#/${G.id}/${k}" aria-current="${k===S[0]}">${t}</a></li>`).join('');
+  {const u=document.getElementById('lnb'),c=u.querySelector('[aria-current=true]');if(c)u.scrollLeft=c.offsetLeft-u.offsetLeft-20}
   let title=S[1];
   document.querySelectorAll('.pg').forEach(el=>el.hidden=true);
   const pid='pg-'+(S[2]||`${G.id}-${S[0]}`);document.getElementById(pid).hidden=false;
@@ -860,7 +883,7 @@ DP.then(d=>{const okk=x=>!x.st||x.st==='근거 있음';['projects','books','talk
   [...new Set(BK.map(x=>x.k))].forEach(k=>document.getElementById('bk').add(new Option(k,k)));
   [...new Set(TK.map(x=>x.k))].forEach(k=>document.getElementById('tk').add(new Option(k,k)));
   rlists();
-  RD=d.rnd||[];TR=d.trips||[];HL=d.hl||[];EA=d.eduact||[];FO=d.forum||[];EO=d.etc||[];GO=d.global||[];LT=d.labtour||null;forum();if(d.grad){GR=d.grad;grad()}
+  RD=d.rnd||[];TR=d.trips||[];HL=d.hl||[];EA=d.eduact||[];FO=d.forum||[];EO=d.etc||[];GO=d.global||[];LT=d.labtour||null;forum();if(d.grad){GR=d.grad;grad()}SY=d.study||[];study();
   bload(d.notices);hnotice();
   cards();orgc();orb();bars();venn();list();videos();awards();route();
 }).catch(err=>{console.error(err);document.getElementById('hnotice').innerHTML='<li><span>자료를 불러오지 못했습니다. 새로고침해 주세요.</span></li>';route()});
